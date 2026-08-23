@@ -15,18 +15,7 @@
   <link rel="stylesheet" href="./assets/styles.css">
 
   <style>
-
-
-    /* ===== Espaço leve entre "Karol" e "Vasconcellos" ===== */
-    .brand span {
-      margin-left: 0.35em;
-    }
-  
-
-    
-    /* ============================================
-       PRÉ-SITE (estilo referência) — FUNDO PRETO
-       ============================================ */
+    /* ===== PRÉ-SITE — FUNDO PRETO ===== */
     body { background: #000000; }
 
     .presite-page {
@@ -38,7 +27,6 @@
       text-align: center;
     }
 
-    /* Logo / nome no topo */
     .brand {
       font-size: 2.1rem;
       font-weight: 800;
@@ -47,9 +35,8 @@
       margin-bottom: 110px;
       animation: fadeInDown 0.7s ease-out both;
     }
-    .brand span { color: var(--accent, #2f80d0); }
+    .brand span { color: #ffffff; margin-left: 0.35em; }
 
-    /* Card arredondado com a foto "saltada" por cima */
     .hero-card {
       position: relative;
       width: 100%;
@@ -75,7 +62,6 @@
       animation: float 5s ease-in-out infinite;
     }
 
-    /* Botão verde com brilho pulsante */
     .btn-green {
       margin-top: 28px;
       width: 100%;
@@ -110,12 +96,70 @@
       letter-spacing: 0.3px;
       animation: fadeInUp 0.6s ease-out 0.5s both;
     }
-    /* ===== TÍTULO 100% BRANCO (tela inicial) ===== */
-    .brand,
-    .brand span {
-      color: #ffffff !important;
-      -webkit-text-fill-color: #ffffff !important;
-      background: none !important;
+
+    /* ===== GUIA iOS (sair do Instagram → Safari) ===== */
+    .ios-guide {
+      position: fixed;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(0, 0, 0, 0.88);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      z-index: 2000;
+    }
+    .ios-guide.show { display: flex; }
+
+    .ios-card {
+      width: 100%;
+      max-width: 380px;
+      background: #141414;
+      border: 1px solid #2c2c2c;
+      border-radius: 22px;
+      padding: 26px 22px;
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+      animation: modalPop 0.4s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+    }
+
+    .ios-arrow {
+      font-size: 2.6rem;
+      color: #2f80d0;
+      animation: arrowUp 1.2s ease-in-out infinite;
+    }
+    @keyframes arrowUp {
+      0%, 100% { transform: translate(0, 0); }
+      50%      { transform: translate(8px, -8px); }
+    }
+
+    .ios-title { font-size: 1.2rem; font-weight: 800; color: #fff; margin: 8px 0 14px; }
+
+    .ios-steps { list-style: none; text-align: left; margin: 0 0 18px; padding: 0; }
+    .ios-steps li {
+      color: #9aa0a6;
+      font-size: 0.95rem;
+      line-height: 1.5;
+      margin-bottom: 10px;
+      padding-left: 28px;
+      position: relative;
+    }
+    .ios-steps li::before {
+      content: attr(data-n);
+      position: absolute; left: 0; top: 2px;
+      width: 18px; height: 18px; border-radius: 50%;
+      background: #2f80d0; color: #fff;
+      font-size: 0.7rem; font-weight: 800;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .ios-steps b { color: #ffffff; }
+
+    .ios-stay {
+      margin-top: 6px;
+      background: none; border: none;
+      color: #666; font-size: 0.8rem;
+      text-decoration: underline; cursor: pointer;
     }
   </style>
 </head>
@@ -123,7 +167,7 @@
 
   <main class="presite-page">
 
-    <h1 class="brand">Karol <span>Vasconcellos</span></h1>
+    <h1 class="brand">Karol<span>Vasconcellos</span></h1>
 
     <div class="hero-card">
       <img class="hero-photo" id="profileImg" src="./assets/profile.avif"
@@ -135,10 +179,23 @@
 
   </main>
 
+  <!-- Guia visual para iOS dentro do Instagram -->
+  <div class="ios-guide" id="iosGuide">
+    <div class="ios-card">
+      <div class="ios-arrow">↗</div>
+      <h2 class="ios-title">Abrir no navegador externo</h2>
+      <ol class="ios-steps">
+        <li data-n="1">Toque nos <b>•••</b> no canto superior direito</li>
+        <li data-n="2">Escolha <b>"Abrir no Safari"</b> (ou "Open in Safari")</li>
+      </ol>
+      <button class="ios-stay" id="btnStay">Continuar aqui mesmo</button>
+    </div>
+  </div>
+
   <script>
   // ============================================
-  // PRÉ-SITE MANUAL — clique → navegador externo
-  // Robô → 404 | Humano → botão → links.html
+  // PRÉ-SITE 100% MANUAL — nada é automático
+  // Robô → 404 | Humano → clica → sai do WebView
   // ============================================
   (function () {
     'use strict';
@@ -148,19 +205,18 @@
     var ua = navigator.userAgent || '';
     var isAndroid = /Android/i.test(ua);
     var isIOS = /iPhone|iPad|iPod/i.test(ua);
+    var isInApp = /(Instagram|FBAN|FBAV|Messenger|TikTok|Twitter|Pinterest|Threads)/i.test(ua);
     var leftPage = false;
 
     document.addEventListener('visibilitychange', function () {
       if (document.hidden) leftPage = true;
     });
 
-    // ---------- Detecção de robô (só automação) ----------
     function isBot() {
       if (navigator.webdriver === true) return true;
       return /bot|crawler|spider|headless|puppeteer|selenium|phantomjs|curl\/|wget|python-requests|scrapy|httpclient/i.test(ua);
     }
 
-    // ---------- Som de clique ----------
     function playClickSound() {
       try {
         var AC = window.AudioContext || window.webkitAudioContext;
@@ -180,9 +236,15 @@
       } catch (e) {}
     }
 
-    // ---------- Saída para o navegador externo ----------
+    function showIosGuide() {
+      var g = document.getElementById('iosGuide');
+      if (g) g.classList.add('show');
+    }
+
+    // Só roda APÓS o clique
     function exitToExternal() {
-      if (isAndroid) {
+      if (isAndroid && isInApp) {
+        // Android no app: abre o navegador externo
         window.location.href =
           'intent://' + window.location.host + '/links.html#Intent;' +
           'scheme=https;' +
@@ -192,15 +254,16 @@
         setTimeout(function () {
           if (!leftPage) window.location.href = TARGET_ABS;
         }, 900);
-      } else if (isIOS) {
-        var w = window.open(TARGET_ABS, '_blank');
-        if (!w) window.location.href = TARGET_ABS;
+      } else if (isIOS && isInApp) {
+        // iPhone no app: Apple não deixa forçar o Safari → guia visual
+        showIosGuide();
       } else {
+        // Navegador normal (PC / Chrome / Safari) → direto
         window.location.href = TARGET_REL;
       }
     }
 
-    // ---------- Fallback da foto ----------
+    // Fallback da foto
     var img = document.getElementById('profileImg');
     if (img) {
       img.addEventListener('error', function () {
@@ -214,20 +277,19 @@
       });
     }
 
-    // ---------- Robô → 404 ----------
+    // Robô → 404 (sem interação nenhuma)
     if (isBot()) {
       window.location.replace('./404.html');
       return;
     }
 
-    // ---------- Botão → navegador externo ----------
+    // Botão principal — ÚNICO gatilho de saída
     var btn = document.getElementById('btnAccess');
     if (btn) {
       btn.addEventListener('click', function (e) {
         playClickSound();
         if (navigator.vibrate) navigator.vibrate(10);
 
-        // ripple
         var rect = btn.getBoundingClientRect();
         var size = Math.max(rect.width, rect.height) * 0.8;
         var r = document.createElement('span');
@@ -241,6 +303,16 @@
           if (r.parentNode) r.parentNode.removeChild(r);
           exitToExternal();
         }, 250);
+      });
+    }
+
+    // "Continuar aqui mesmo" (fecha o guia e entra no próprio app)
+    var stay = document.getElementById('btnStay');
+    if (stay) {
+      stay.addEventListener('click', function () {
+        var g = document.getElementById('iosGuide');
+        if (g) g.classList.remove('show');
+        window.location.href = TARGET_REL;
       });
     }
   })();
