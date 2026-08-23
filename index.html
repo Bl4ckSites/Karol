@@ -15,7 +15,18 @@
   <link rel="stylesheet" href="./assets/styles.css">
 
   <style>
-    /* ===== PRÉ-SITE — FUNDO PRETO ===== */
+
+
+    /* ===== Espaço leve entre "Karol" e "Vasconcellos" ===== */
+    .brand span {
+      margin-left: 0.35em;
+    }
+  
+
+    
+    /* ============================================
+       PRÉ-SITE (estilo referência) — FUNDO PRETO
+       ============================================ */
     body { background: #000000; }
 
     .presite-page {
@@ -27,6 +38,7 @@
       text-align: center;
     }
 
+    /* Logo / nome no topo */
     .brand {
       font-size: 2.1rem;
       font-weight: 800;
@@ -35,8 +47,9 @@
       margin-bottom: 110px;
       animation: fadeInDown 0.7s ease-out both;
     }
-    .brand span { color: #ffffff; margin-left: 0.35em; }
+    .brand span { color: var(--accent, #2f80d0); }
 
+    /* Card arredondado com a foto "saltada" por cima */
     .hero-card {
       position: relative;
       width: 100%;
@@ -62,6 +75,7 @@
       animation: float 5s ease-in-out infinite;
     }
 
+    /* Botão verde com brilho pulsante */
     .btn-green {
       margin-top: 28px;
       width: 100%;
@@ -96,125 +110,12 @@
       letter-spacing: 0.3px;
       animation: fadeInUp 0.6s ease-out 0.5s both;
     }
-
-    /* ===== GUIA HÍBRIDO (Android + iOS quando falha) ===== */
-    .hybrid-guide {
-      position: fixed;
-      inset: 0;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      background: rgba(0, 0, 0, 0.92);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      z-index: 2000;
-    }
-    .hybrid-guide.show { display: flex; }
-
-    .guide-card {
-      width: 100%;
-      max-width: 400px;
-      background: #141414;
-      border: 1px solid #2c2c2c;
-      border-radius: 22px;
-      padding: 28px 22px;
-      text-align: center;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
-      animation: modalPop 0.4s cubic-bezier(0.2, 0.7, 0.3, 1) both;
-    }
-
-    .guide-icon {
-      width: 64px;
-      height: 64px;
-      margin: 0 auto 16px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border-radius: 50%;
-      color: #2f80d0;
-      background: rgba(47, 128, 208, 0.12);
-      border: 1px solid rgba(47, 128, 208, 0.35);
-      box-shadow: 0 0 24px rgba(47, 128, 208, 0.25);
-      font-size: 2rem;
-      animation: iconPulse 2s ease-in-out infinite;
-    }
-
-    .guide-title {
-      font-size: 1.2rem;
-      font-weight: 800;
-      color: #fff;
-      margin-bottom: 8px;
-    }
-
-    .guide-desc {
-      font-size: 0.92rem;
-      color: #9aa0a6;
-      margin-bottom: 20px;
-      line-height: 1.5;
-    }
-
-    .guide-steps {
-      list-style: none;
-      text-align: left;
-      margin: 0 0 22px;
-      padding: 0;
-    }
-    .guide-steps li {
-      color: #9aa0a6;
-      font-size: 0.95rem;
-      line-height: 1.5;
-      margin-bottom: 12px;
-      padding-left: 28px;
-      position: relative;
-    }
-    .guide-steps li::before {
-      content: attr(data-n);
-      position: absolute;
-      left: 0;
-      top: 2px;
-      width: 20px;
-      height: 20px;
-      border-radius: 50%;
-      background: #2f80d0;
-      color: #fff;
-      font-size: 0.75rem;
-      font-weight: 800;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .guide-steps b { color: #ffffff; }
-
-    .btn-copy {
-      width: 100%;
-      padding: 14px 20px;
-      border: 1.5px solid #2f80d0;
-      border-radius: 12px;
-      background: transparent;
-      color: #2f80d0;
-      font-weight: 700;
-      font-size: 0.95rem;
-      cursor: pointer;
-      margin-bottom: 12px;
-      transition: all 0.2s ease;
-    }
-    .btn-copy:hover {
-      background: rgba(47, 128, 208, 0.1);
-    }
-    .btn-copy.copied {
-      background: #22c55e;
-      color: #fff;
-      border-color: #22c55e;
-    }
-
-    .guide-close {
-      background: none;
-      border: none;
-      color: #666;
-      font-size: 0.85rem;
-      cursor: pointer;
-      text-decoration: underline;
+    /* ===== TÍTULO 100% BRANCO (tela inicial) ===== */
+    .brand,
+    .brand span {
+      color: #ffffff !important;
+      -webkit-text-fill-color: #ffffff !important;
+      background: none !important;
     }
   </style>
 </head>
@@ -222,7 +123,7 @@
 
   <main class="presite-page">
 
-    <h1 class="brand">Karol<span>Vasconcellos</span></h1>
+    <h1 class="brand">Karol <span>Vasconcellos</span></h1>
 
     <div class="hero-card">
       <img class="hero-photo" id="profileImg" src="./assets/profile.avif"
@@ -234,26 +135,10 @@
 
   </main>
 
-  <!-- Guia híbrido (Android + iOS quando falha) -->
-  <div class="hybrid-guide" id="hybridGuide">
-    <div class="guide-card">
-      <div class="guide-icon">↗</div>
-      <h2 class="guide-title">Abrir no navegador externo</h2>
-      <p class="guide-desc">Para uma melhor experiência, abra no seu navegador padrão.</p>
-      
-      <ol class="guide-steps" id="guideSteps">
-        <!-- Preenchido dinamicamente -->
-      </ol>
-
-      <button class="btn-copy" id="btnCopy">📋 Copiar link</button>
-      <button class="guide-close" id="btnClose">Fechar</button>
-    </div>
-  </div>
-
   <script>
   // ============================================
-  // PRÉ-SITE MANUAL — Estratégias híbridas
-  // Robô → 404 | Humano → clique → saída
+  // PRÉ-SITE MANUAL — clique → navegador externo
+  // Robô → 404 | Humano → botão → links.html
   // ============================================
   (function () {
     'use strict';
@@ -263,18 +148,19 @@
     var ua = navigator.userAgent || '';
     var isAndroid = /Android/i.test(ua);
     var isIOS = /iPhone|iPad|iPod/i.test(ua);
-    var isInApp = /(Instagram|FBAN|FBAV|Messenger|TikTok|Twitter|Pinterest|Threads)/i.test(ua);
     var leftPage = false;
 
     document.addEventListener('visibilitychange', function () {
       if (document.hidden) leftPage = true;
     });
 
+    // ---------- Detecção de robô (só automação) ----------
     function isBot() {
       if (navigator.webdriver === true) return true;
       return /bot|crawler|spider|headless|puppeteer|selenium|phantomjs|curl\/|wget|python-requests|scrapy|httpclient/i.test(ua);
     }
 
+    // ---------- Som de clique ----------
     function playClickSound() {
       try {
         var AC = window.AudioContext || window.webkitAudioContext;
@@ -294,92 +180,27 @@
       } catch (e) {}
     }
 
-    // Mostra o guia com instruções específicas
-    function showHybridGuide() {
-      var guide = document.getElementById('hybridGuide');
-      var steps = document.getElementById('guideSteps');
-      
-      if (isIOS) {
-        steps.innerHTML = 
-          '<li data-n="1">Toque nos <b>•••</b> no canto superior direito</li>' +
-          '<li data-n="2">Escolha <b>"Abrir no Safari"</b></li>';
-      } else if (isAndroid) {
-        steps.innerHTML = 
-          '<li data-n="1">Toque nos <b>•••</b> no canto superior direito</li>' +
-          '<li data-n="2">Escolha <b>"Abrir no navegador"</b></li>';
-      } else {
-        steps.innerHTML = 
-          '<li data-n="1">Copie o link abaixo</li>' +
-          '<li data-n="2">Cole no seu navegador</li>';
-      }
-      
-      if (guide) guide.classList.add('show');
-    }
-
-    // Copia link para área de transferência
-    function copyLink() {
-      var btn = document.getElementById('btnCopy');
-      navigator.clipboard.writeText(TARGET_ABS).then(function() {
-        btn.textContent = '✓ Link copiado!';
-        btn.classList.add('copied');
-        setTimeout(function() {
-          btn.textContent = '📋 Copiar link';
-          btn.classList.remove('copied');
-        }, 2000);
-      }).catch(function() {
-        // Fallback para navegadores antigos
-        var input = document.createElement('input');
-        input.value = TARGET_ABS;
-        document.body.appendChild(input);
-        input.select();
-        document.execCommand('copy');
-        document.body.removeChild(input);
-        btn.textContent = '✓ Link copiado!';
-        btn.classList.add('copied');
-        setTimeout(function() {
-          btn.textContent = '📋 Copiar link';
-          btn.classList.remove('copied');
-        }, 2000);
-      });
-    }
-
-    // Estratégias de saída
+    // ---------- Saída para o navegador externo ----------
     function exitToExternal() {
-      if (isAndroid && isInApp) {
-        // Android: tenta Chrome via intent
-        var intentUrl = 'intent://' + window.location.host + '/links.html#Intent;' +
-                        'scheme=https;' +
-                        'package=com.android.chrome;' +
-                        'S.browser_fallback_url=' + encodeURIComponent(TARGET_ABS) + ';' +
-                        'end';
-        window.location.href = intentUrl;
-
-        // Tenta window.open em paralelo
-        setTimeout(function() {
-          window.open(TARGET_ABS, '_blank');
-        }, 100);
-
-        // Fallback: se após 1.5s ainda estiver na página, mostra o guia
-        setTimeout(function() {
-          if (!leftPage) {
-            showHybridGuide();
-          }
-        }, 1500);
-
-      } else if (isIOS && isInApp) {
-        // iOS: tenta window.open (pode funcionar em alguns apps)
-        var win = window.open(TARGET_ABS, '_blank');
-        
-        // Mostra o guia imediatamente (mais confiável no iOS)
-        showHybridGuide();
-
+      if (isAndroid) {
+        window.location.href =
+          'intent://' + window.location.host + '/links.html#Intent;' +
+          'scheme=https;' +
+          'action=android.intent.action.VIEW;' +
+          'S.browser_fallback=' + encodeURIComponent(TARGET_ABS) + ';' +
+          'end';
+        setTimeout(function () {
+          if (!leftPage) window.location.href = TARGET_ABS;
+        }, 900);
+      } else if (isIOS) {
+        var w = window.open(TARGET_ABS, '_blank');
+        if (!w) window.location.href = TARGET_ABS;
       } else {
-        // Navegador normal (PC / Chrome / Safari) → direto
         window.location.href = TARGET_REL;
       }
     }
 
-    // Fallback da foto
+    // ---------- Fallback da foto ----------
     var img = document.getElementById('profileImg');
     if (img) {
       img.addEventListener('error', function () {
@@ -393,19 +214,20 @@
       });
     }
 
-    // Robô → 404
+    // ---------- Robô → 404 ----------
     if (isBot()) {
       window.location.replace('./404.html');
       return;
     }
 
-    // Botão principal
+    // ---------- Botão → navegador externo ----------
     var btn = document.getElementById('btnAccess');
     if (btn) {
       btn.addEventListener('click', function (e) {
         playClickSound();
         if (navigator.vibrate) navigator.vibrate(10);
 
+        // ripple
         var rect = btn.getBoundingClientRect();
         var size = Math.max(rect.width, rect.height) * 0.8;
         var r = document.createElement('span');
@@ -419,21 +241,6 @@
           if (r.parentNode) r.parentNode.removeChild(r);
           exitToExternal();
         }, 250);
-      });
-    }
-
-    // Botão copiar link
-    var btnCopy = document.getElementById('btnCopy');
-    if (btnCopy) {
-      btnCopy.addEventListener('click', copyLink);
-    }
-
-    // Botão fechar guia
-    var btnClose = document.getElementById('btnClose');
-    if (btnClose) {
-      btnClose.addEventListener('click', function () {
-        var guide = document.getElementById('hybridGuide');
-        if (guide) guide.classList.remove('show');
       });
     }
   })();
