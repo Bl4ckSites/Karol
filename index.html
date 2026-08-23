@@ -97,69 +97,124 @@
       animation: fadeInUp 0.6s ease-out 0.5s both;
     }
 
-    /* ===== GUIA iOS (sair do Instagram → Safari) ===== */
-    .ios-guide {
+    /* ===== GUIA HÍBRIDO (Android + iOS quando falha) ===== */
+    .hybrid-guide {
       position: fixed;
       inset: 0;
       display: none;
       align-items: center;
       justify-content: center;
       padding: 20px;
-      background: rgba(0, 0, 0, 0.88);
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
+      background: rgba(0, 0, 0, 0.92);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
       z-index: 2000;
     }
-    .ios-guide.show { display: flex; }
+    .hybrid-guide.show { display: flex; }
 
-    .ios-card {
+    .guide-card {
       width: 100%;
-      max-width: 380px;
+      max-width: 400px;
       background: #141414;
       border: 1px solid #2c2c2c;
       border-radius: 22px;
-      padding: 26px 22px;
+      padding: 28px 22px;
       text-align: center;
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
       animation: modalPop 0.4s cubic-bezier(0.2, 0.7, 0.3, 1) both;
     }
 
-    .ios-arrow {
-      font-size: 2.6rem;
+    .guide-icon {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
       color: #2f80d0;
-      animation: arrowUp 1.2s ease-in-out infinite;
-    }
-    @keyframes arrowUp {
-      0%, 100% { transform: translate(0, 0); }
-      50%      { transform: translate(8px, -8px); }
+      background: rgba(47, 128, 208, 0.12);
+      border: 1px solid rgba(47, 128, 208, 0.35);
+      box-shadow: 0 0 24px rgba(47, 128, 208, 0.25);
+      font-size: 2rem;
+      animation: iconPulse 2s ease-in-out infinite;
     }
 
-    .ios-title { font-size: 1.2rem; font-weight: 800; color: #fff; margin: 8px 0 14px; }
+    .guide-title {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 8px;
+    }
 
-    .ios-steps { list-style: none; text-align: left; margin: 0 0 18px; padding: 0; }
-    .ios-steps li {
+    .guide-desc {
+      font-size: 0.92rem;
+      color: #9aa0a6;
+      margin-bottom: 20px;
+      line-height: 1.5;
+    }
+
+    .guide-steps {
+      list-style: none;
+      text-align: left;
+      margin: 0 0 22px;
+      padding: 0;
+    }
+    .guide-steps li {
       color: #9aa0a6;
       font-size: 0.95rem;
       line-height: 1.5;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
       padding-left: 28px;
       position: relative;
     }
-    .ios-steps li::before {
+    .guide-steps li::before {
       content: attr(data-n);
-      position: absolute; left: 0; top: 2px;
-      width: 18px; height: 18px; border-radius: 50%;
-      background: #2f80d0; color: #fff;
-      font-size: 0.7rem; font-weight: 800;
-      display: flex; align-items: center; justify-content: center;
+      position: absolute;
+      left: 0;
+      top: 2px;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #2f80d0;
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
-    .ios-steps b { color: #ffffff; }
+    .guide-steps b { color: #ffffff; }
 
-    .ios-stay {
-      margin-top: 6px;
-      background: none; border: none;
-      color: #666; font-size: 0.8rem;
-      text-decoration: underline; cursor: pointer;
+    .btn-copy {
+      width: 100%;
+      padding: 14px 20px;
+      border: 1.5px solid #2f80d0;
+      border-radius: 12px;
+      background: transparent;
+      color: #2f80d0;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      margin-bottom: 12px;
+      transition: all 0.2s ease;
+    }
+    .btn-copy:hover {
+      background: rgba(47, 128, 208, 0.1);
+    }
+    .btn-copy.copied {
+      background: #22c55e;
+      color: #fff;
+      border-color: #22c55e;
+    }
+
+    .guide-close {
+      background: none;
+      border: none;
+      color: #666;
+      font-size: 0.85rem;
+      cursor: pointer;
+      text-decoration: underline;
     }
   </style>
 </head>
@@ -179,23 +234,26 @@
 
   </main>
 
-  <!-- Guia visual para iOS dentro do Instagram -->
-  <div class="ios-guide" id="iosGuide">
-    <div class="ios-card">
-      <div class="ios-arrow">↗</div>
-      <h2 class="ios-title">Abrir no navegador externo</h2>
-      <ol class="ios-steps">
-        <li data-n="1">Toque nos <b>•••</b> no canto superior direito</li>
-        <li data-n="2">Escolha <b>"Abrir no Safari"</b> (ou "Open in Safari")</li>
+  <!-- Guia híbrido (Android + iOS quando falha) -->
+  <div class="hybrid-guide" id="hybridGuide">
+    <div class="guide-card">
+      <div class="guide-icon">↗</div>
+      <h2 class="guide-title">Abrir no navegador externo</h2>
+      <p class="guide-desc">Para uma melhor experiência, abra no seu navegador padrão.</p>
+      
+      <ol class="guide-steps" id="guideSteps">
+        <!-- Preenchido dinamicamente -->
       </ol>
-      <button class="ios-stay" id="btnStay">Continuar aqui mesmo</button>
+
+      <button class="btn-copy" id="btnCopy">📋 Copiar link</button>
+      <button class="guide-close" id="btnClose">Fechar</button>
     </div>
   </div>
 
   <script>
   // ============================================
-  // PRÉ-SITE 100% MANUAL — nada é automático
-  // Robô → 404 | Humano → clica → sai do WebView
+  // PRÉ-SITE MANUAL — Estratégias híbridas
+  // Robô → 404 | Humano → clique → saída
   // ============================================
   (function () {
     'use strict';
@@ -236,27 +294,85 @@
       } catch (e) {}
     }
 
-    function showIosGuide() {
-      var g = document.getElementById('iosGuide');
-      if (g) g.classList.add('show');
+    // Mostra o guia com instruções específicas
+    function showHybridGuide() {
+      var guide = document.getElementById('hybridGuide');
+      var steps = document.getElementById('guideSteps');
+      
+      if (isIOS) {
+        steps.innerHTML = 
+          '<li data-n="1">Toque nos <b>•••</b> no canto superior direito</li>' +
+          '<li data-n="2">Escolha <b>"Abrir no Safari"</b></li>';
+      } else if (isAndroid) {
+        steps.innerHTML = 
+          '<li data-n="1">Toque nos <b>•••</b> no canto superior direito</li>' +
+          '<li data-n="2">Escolha <b>"Abrir no navegador"</b></li>';
+      } else {
+        steps.innerHTML = 
+          '<li data-n="1">Copie o link abaixo</li>' +
+          '<li data-n="2">Cole no seu navegador</li>';
+      }
+      
+      if (guide) guide.classList.add('show');
     }
 
-    // Só roda APÓS o clique
+    // Copia link para área de transferência
+    function copyLink() {
+      var btn = document.getElementById('btnCopy');
+      navigator.clipboard.writeText(TARGET_ABS).then(function() {
+        btn.textContent = '✓ Link copiado!';
+        btn.classList.add('copied');
+        setTimeout(function() {
+          btn.textContent = '📋 Copiar link';
+          btn.classList.remove('copied');
+        }, 2000);
+      }).catch(function() {
+        // Fallback para navegadores antigos
+        var input = document.createElement('input');
+        input.value = TARGET_ABS;
+        document.body.appendChild(input);
+        input.select();
+        document.execCommand('copy');
+        document.body.removeChild(input);
+        btn.textContent = '✓ Link copiado!';
+        btn.classList.add('copied');
+        setTimeout(function() {
+          btn.textContent = '📋 Copiar link';
+          btn.classList.remove('copied');
+        }, 2000);
+      });
+    }
+
+    // Estratégias de saída
     function exitToExternal() {
       if (isAndroid && isInApp) {
-        // Android no app: abre o navegador externo
-        window.location.href =
-          'intent://' + window.location.host + '/links.html#Intent;' +
-          'scheme=https;' +
-          'action=android.intent.action.VIEW;' +
-          'S.browser_fallback=' + encodeURIComponent(TARGET_ABS) + ';' +
-          'end';
-        setTimeout(function () {
-          if (!leftPage) window.location.href = TARGET_ABS;
-        }, 900);
+        // Android: tenta Chrome via intent
+        var intentUrl = 'intent://' + window.location.host + '/links.html#Intent;' +
+                        'scheme=https;' +
+                        'package=com.android.chrome;' +
+                        'S.browser_fallback_url=' + encodeURIComponent(TARGET_ABS) + ';' +
+                        'end';
+        window.location.href = intentUrl;
+
+        // Tenta window.open em paralelo
+        setTimeout(function() {
+          window.open(TARGET_ABS, '_blank');
+        }, 100);
+
+        // Fallback: se após 1.5s ainda estiver na página, mostra o guia
+        setTimeout(function() {
+          if (!leftPage) {
+            showHybridGuide();
+          }
+        }, 1500);
+
       } else if (isIOS && isInApp) {
-        // iPhone no app: Apple não deixa forçar o Safari → guia visual
-        showIosGuide();
+        // iOS: tenta window.open (pode funcionar em alguns apps)
+        var win = window.open(TARGET_ABS, '_blank');
+        
+        // Mostra o guia imediatamente (mais confiável no iOS)
+        showHybridGuide();
+
       } else {
         // Navegador normal (PC / Chrome / Safari) → direto
         window.location.href = TARGET_REL;
@@ -277,13 +393,13 @@
       });
     }
 
-    // Robô → 404 (sem interação nenhuma)
+    // Robô → 404
     if (isBot()) {
       window.location.replace('./404.html');
       return;
     }
 
-    // Botão principal — ÚNICO gatilho de saída
+    // Botão principal
     var btn = document.getElementById('btnAccess');
     if (btn) {
       btn.addEventListener('click', function (e) {
@@ -306,13 +422,18 @@
       });
     }
 
-    // "Continuar aqui mesmo" (fecha o guia e entra no próprio app)
-    var stay = document.getElementById('btnStay');
-    if (stay) {
-      stay.addEventListener('click', function () {
-        var g = document.getElementById('iosGuide');
-        if (g) g.classList.remove('show');
-        window.location.href = TARGET_REL;
+    // Botão copiar link
+    var btnCopy = document.getElementById('btnCopy');
+    if (btnCopy) {
+      btnCopy.addEventListener('click', copyLink);
+    }
+
+    // Botão fechar guia
+    var btnClose = document.getElementById('btnClose');
+    if (btnClose) {
+      btnClose.addEventListener('click', function () {
+        var guide = document.getElementById('hybridGuide');
+        if (guide) guide.classList.remove('show');
       });
     }
   })();
